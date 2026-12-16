@@ -74,8 +74,27 @@ export default async function Home() {
     <main className="bg-background text-foreground touch-pan-y overflow-x-hidden">
       <Snowfall />
       <div className="fixed top-0 inset-x-0 z-[51] h-1 bg-gradient-to-r from-gold via-wine to-green" aria-hidden />
-      {/* BANNER DE PATROCINADORES (reemplaza la barra de navegación superior) */}
-      <header className="fixed top-0 inset-x-0 z-50 overflow-hidden border-b border-gold/20 backdrop-blur-sm">
+
+      {/* BARRA DE MARCA (logo + acceso rápido a WhatsApp) */}
+      <div className="fixed top-0 inset-x-0 z-50 h-12 sm:h-14 bg-[var(--dark)] flex items-center justify-between px-4 sm:px-6">
+        {s.logoUrl && (
+          <div className="relative h-7 sm:h-9 w-32 sm:w-40">
+            <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="160px" className="object-contain object-left" />
+          </div>
+        )}
+        <a
+          href={whatsappCtaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escríbenos por WhatsApp"
+          className="shrink-0 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-green flex items-center justify-center text-base shadow-md hover:brightness-110 transition"
+        >
+          📲
+        </a>
+      </div>
+
+      {/* BANNER DE PATROCINADORES */}
+      <header className="fixed top-12 sm:top-14 inset-x-0 z-40 overflow-hidden border-b border-gold/20 backdrop-blur-sm">
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--dark)] to-[#150c04]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" aria-hidden />
         {patrocinadoresTodos.length > 0 ? (
@@ -133,24 +152,27 @@ export default async function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative bg-background overflow-hidden pt-14 sm:pt-20">
+      <section className="relative bg-background overflow-hidden pt-[96px] sm:pt-[120px]">
+        <div className="flex justify-center pt-3 pb-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 text-wine text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1.5">
+            ✨ Nueva edición
+          </span>
+        </div>
+
         {(heroImg || s.logoUrl) && (
-          <div className="relative w-full h-[40vh] min-h-[280px] max-h-[460px] sm:h-[58vh] sm:max-h-[640px]">
+          <div className="relative w-full h-[42vh] min-h-[300px] max-h-[480px] sm:h-[58vh] sm:max-h-[640px]">
             {heroImg && heroIsVideo ? (
-              <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+              <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover object-top" />
             ) : heroImg ? (
-              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="100vw" className="object-cover" />
+              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="100vw" className="object-cover object-top" />
             ) : (
               <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="100vw" className="object-contain p-10 bg-[var(--dark)]" />
             )}
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent" aria-hidden />
-            <span className="absolute top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-background/90 backdrop-blur-sm text-wine text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1.5 shadow-lg">
-              ✨ Nueva edición
-            </span>
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" aria-hidden />
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-5 sm:pt-7 pb-10 sm:pb-16">
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-6 sm:pt-7 pb-10 sm:pb-16">
           <p className="uppercase tracking-[0.3em] text-gold text-xs sm:text-sm font-semibold mb-2">
             {s.eventoCiudad} · Norte de Santander
           </p>
