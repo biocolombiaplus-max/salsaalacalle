@@ -127,71 +127,84 @@ export default async function Home() {
             </div>
           </div>
         ) : (
-          <p className="relative text-center text-white font-display text-sm sm:text-base tracking-wide px-4 py-2.5 pr-14 sm:pr-16">
+          <p className="relative text-center text-white font-display text-sm sm:text-base tracking-wide px-4 py-2.5">
             {s.eventoNombre} · {s.eventoEdicion}
           </p>
         )}
-        <a
-          href={whatsappCtaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Escríbenos por WhatsApp"
-          className="absolute top-1/2 -translate-y-1/2 right-3 sm:right-5 z-10 shrink-0 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-green flex items-center justify-center text-base shadow-md hover:brightness-110 transition"
-        >
-          📲
-        </a>
       </header>
 
       {/* HERO */}
       <section className="relative bg-background overflow-hidden pt-14 sm:pt-20">
-        <div className="flex justify-center pt-3 pb-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 text-wine text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1.5">
+        <div className="flex justify-center pt-4 pb-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gradient-to-r from-gold/10 via-gold/25 to-gold/10 text-wine text-xs sm:text-sm font-bold uppercase tracking-[0.15em] px-4 sm:px-5 py-2 shadow-[0_6px_16px_-8px_rgba(184,134,46,0.5)]">
             ✨ Nueva edición
           </span>
         </div>
 
         {(heroImg || s.logoUrl) && (
           <div className="relative w-full sm:max-w-2xl sm:mx-auto aspect-[1290/1536]">
+            <div className="absolute inset-0 bg-background" aria-hidden />
             {heroImg && heroIsVideo ? (
-              <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+              <video
+                src={heroImg}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{
+                  maskImage: "linear-gradient(to top, transparent 0%, black 34%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to top, transparent 0%, black 34%, black 100%)",
+                }}
+              />
             ) : heroImg ? (
-              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="(max-width: 640px) 100vw, 672px" className="object-cover" />
+              <Image
+                src={heroImg}
+                alt={s.eventoEdicion}
+                fill
+                priority
+                quality={95}
+                sizes="(max-width: 640px) 100vw, 672px"
+                className="object-cover"
+                style={{
+                  maskImage: "linear-gradient(to top, transparent 0%, black 34%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to top, transparent 0%, black 34%, black 100%)",
+                }}
+              />
             ) : (
               <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="100vw" className="object-contain p-10 bg-[var(--dark)]" />
             )}
-            <div
-              className="absolute inset-x-0 bottom-0 h-[32%]"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(246,236,217,1) 0%, rgba(246,236,217,1) 16%, rgba(246,236,217,0.85) 36%, rgba(246,236,217,0.55) 58%, rgba(246,236,217,0.2) 80%, rgba(246,236,217,0) 100%)",
-              }}
-              aria-hidden
-            />
             {s.logoUrl && (
               <div className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 z-10">
-                <div className="relative h-24 w-24 sm:h-32 sm:w-32 rounded-full bg-[var(--dark)] shadow-[0_18px_40px_-10px_rgba(42,29,18,0.45)] ring-4 ring-background">
-                  <Image src={s.logoUrl} alt={s.eventoNombre} fill sizes="128px" className="object-contain p-4" />
+                <div className="relative h-32 w-32 sm:h-40 sm:w-40 rounded-full bg-[var(--dark)] shadow-[0_18px_40px_-10px_rgba(42,29,18,0.45)] ring-4 ring-background">
+                  <Image src={s.logoUrl} alt={s.eventoNombre} fill sizes="160px" className="object-contain p-5" />
                 </div>
               </div>
             )}
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-16 sm:pt-20 pb-10 sm:pb-16">
-          <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-1.5 mb-6 text-foreground/80 text-sm sm:text-lg font-medium">
-            <span className="flex items-center gap-1.5">📅 {s.eventoFechaTexto}</span>
-            <span className="flex items-center gap-1.5">🕓 {s.eventoHoraTexto}</span>
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-20 sm:pt-24 pb-10 sm:pb-16">
+          <div className="flex flex-wrap justify-center items-center gap-3 mb-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold">
+              📅 {s.eventoFechaTexto}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold">
+              🕓 {s.eventoHoraTexto}
+            </span>
             {s.googleMapsUrl ? (
               <a
                 href={s.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-wine transition-colors underline decoration-foreground/20 underline-offset-4"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold hover:border-wine/40 hover:text-wine transition-colors"
               >
                 📍 {s.eventoLugar}
               </a>
             ) : (
-              <span className="flex items-center gap-1.5">📍 {s.eventoLugar}</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold">
+                📍 {s.eventoLugar}
+              </span>
             )}
           </div>
 
