@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Baloo_2, Inter } from "next/font/google";
+import { Baloo_2, Inter, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
 import { isVideoUrl } from "@/lib/media";
@@ -14,6 +14,12 @@ const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const dancingScript = Dancing_Script({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: ["600", "700"],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -69,7 +75,7 @@ export default async function RootLayout({
       <head>
         <style>{`:root{--wine:${settings.colorPrimario};--gold:${settings.colorSecundario};--green:${settings.colorTerciario};}`}</style>
       </head>
-      <body className={`${baloo.variable} ${inter.variable} antialiased`}>
+      <body className={`${baloo.variable} ${inter.variable} ${dancingScript.variable} antialiased`}>
         {children}
       </body>
     </html>

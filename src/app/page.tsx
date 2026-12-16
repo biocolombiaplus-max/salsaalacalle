@@ -182,7 +182,7 @@ export default async function Home() {
               <h1 className="font-display font-extrabold leading-[0.95] text-5xl sm:text-7xl md:text-8xl text-white drop-shadow-lg">
                 {s.eventoNombre}
               </h1>
-              <p className="font-display text-2xl sm:text-3xl text-gold mt-3 mb-6">{s.eventoEdicion}</p>
+              <p className="font-script text-4xl sm:text-5xl text-gold mt-2 mb-6">{s.eventoEdicion}</p>
             </>
           )}
 
