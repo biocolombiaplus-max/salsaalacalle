@@ -90,7 +90,19 @@ async function enviarBoleta(params: {
   }
 }
 
+// Este evento tiene costo: la emisión automática de boletas gratis con QR
+// queda desactivada hasta que vuelva a haber una edición de entrada libre.
+// Para reactivarla, cambia esto a `true`.
+const REGISTRO_HABILITADO = false;
+
 export async function POST(req: NextRequest) {
+  if (!REGISTRO_HABILITADO) {
+    return NextResponse.json(
+      { error: "Este evento tiene costo. Escríbenos por WhatsApp para conocer el valor de la boleta." },
+      { status: 403 }
+    );
+  }
+
   let body: unknown;
   try {
     body = await req.json();
