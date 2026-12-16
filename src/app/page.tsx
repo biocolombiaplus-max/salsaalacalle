@@ -133,72 +133,41 @@ export default async function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative min-h-screen flex items-end overflow-hidden">
-        <div className="absolute inset-0">
-          {heroImg && heroIsVideo ? (
-            <video
-              src={heroImg}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className={`absolute inset-0 h-full w-full object-cover ${s.heroOcultarTitulo ? "object-top" : ""}`}
-            />
-          ) : heroImg ? (
-            <Image
-              src={heroImg}
-              alt={s.eventoEdicion}
-              fill
-              priority
-              quality={95}
-              sizes="100vw"
-              className={`object-cover ${s.heroOcultarTitulo ? "object-top" : ""}`}
-            />
-          ) : (
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(184,134,46,0.22),transparent_55%),linear-gradient(135deg,#3a2a16_0%,#2a1a0d_45%,#1a1006_100%)]" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-black/45" />
-          <div className="absolute top-5 left-5 sm:top-8 sm:left-8 h-10 w-10 border-t-2 border-l-2 border-gold/80 rounded-tl-xl pointer-events-none" aria-hidden />
-          <div className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 h-10 w-10 border-b-2 border-r-2 border-gold/80 rounded-br-xl pointer-events-none" aria-hidden />
-        </div>
-
-        {!s.heroOcultarTitulo && s.logoUrl && (
-          <div className="absolute top-16 sm:top-20 inset-x-0 z-10 flex justify-center px-6">
-            <div className="relative h-44 sm:h-56 md:h-64 w-full max-w-xs sm:max-w-sm">
-              <div
-                className="absolute inset-0 scale-125 blur-2xl opacity-50 bg-[radial-gradient(circle,var(--gold),transparent_70%)]"
-                aria-hidden
-              />
-              <Image
-                src={s.logoUrl}
-                alt={s.eventoNombre}
-                fill
-                priority
-                sizes="(max-width: 640px) 320px, 384px"
-                className="relative object-contain drop-shadow-[0_8px_32px_rgba(0,0,0,0.7)]"
-              />
-            </div>
-          </div>
-        )}
-
-        <div className={`relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8 pb-12 ${s.heroOcultarTitulo ? "pt-6" : "pt-40"}`}>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 backdrop-blur-sm text-gold text-[11px] sm:text-xs font-semibold uppercase tracking-widest px-3 py-1 mb-4">
+      <section className="relative bg-background overflow-hidden pt-24 sm:pt-28 pb-14 sm:pb-20 px-5 sm:px-8">
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 text-wine text-[11px] sm:text-xs font-semibold uppercase tracking-widest px-3 py-1 mb-6">
             ✨ Nueva edición
           </span>
-          {!s.heroOcultarTitulo && (
-            <>
-              <p className="uppercase tracking-[0.35em] text-gold text-xs sm:text-sm mb-4">
-                {s.eventoCiudad} · Norte de Santander
-              </p>
-              <h1 className="font-display font-extrabold leading-[0.95] text-5xl sm:text-7xl md:text-8xl text-white drop-shadow-lg">
-                {s.eventoNombre}
-              </h1>
-              <p className="font-script text-4xl sm:text-5xl text-gold mt-2 mb-6">{s.eventoEdicion}</p>
-            </>
+
+          {(heroImg || s.logoUrl) && (
+            <div className="relative w-full max-w-[280px] sm:max-w-sm mb-8">
+              <div
+                className="absolute -inset-3 sm:-inset-4 rounded-[2rem] bg-gradient-to-br from-wine/35 via-gold/35 to-green/30 blur-2xl opacity-80"
+                aria-hidden
+              />
+              <div className="relative aspect-[1290/1536] rounded-[1.75rem] overflow-hidden shadow-[0_25px_60px_-15px_rgba(42,29,18,0.35)] ring-1 ring-gold/40 bg-[var(--dark)]">
+                {heroImg && heroIsVideo ? (
+                  <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+                ) : heroImg ? (
+                  <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="(max-width: 640px) 280px, 384px" className="object-cover" />
+                ) : (
+                  <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="(max-width: 640px) 280px, 384px" className="object-contain p-8" />
+                )}
+                <div className="absolute top-3 left-3 h-8 w-8 border-t-2 border-l-2 border-gold/80 rounded-tl-lg pointer-events-none" aria-hidden />
+                <div className="absolute bottom-3 right-3 h-8 w-8 border-b-2 border-r-2 border-gold/80 rounded-br-lg pointer-events-none" aria-hidden />
+              </div>
+            </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-6 mb-8 text-white/90 text-sm sm:text-base">
+          <p className="uppercase tracking-[0.35em] text-gold text-xs sm:text-sm mb-3">
+            {s.eventoCiudad} · Norte de Santander
+          </p>
+          <h1 className="font-display font-extrabold leading-[0.95] text-4xl sm:text-6xl md:text-7xl text-foreground">
+            {s.eventoNombre}
+          </h1>
+          <p className="font-script text-3xl sm:text-4xl text-wine mt-1 mb-6">{s.eventoEdicion}</p>
+
+          <div className="flex flex-wrap justify-center items-center gap-5 mb-8 text-foreground/80 text-sm sm:text-base">
             <span className="flex items-center gap-2">📅 {s.eventoFechaTexto}</span>
             <span className="flex items-center gap-2">🕓 {s.eventoHoraTexto}</span>
             {s.googleMapsUrl ? (
@@ -206,7 +175,7 @@ export default async function Home() {
                 href={s.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-gold transition-colors underline decoration-white/20 underline-offset-4"
+                className="flex items-center gap-2 hover:text-wine transition-colors underline decoration-foreground/20 underline-offset-4"
               >
                 📍 {s.eventoLugar}
               </a>
@@ -215,19 +184,21 @@ export default async function Home() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-6">
-            <a href={whatsappCtaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine btn-glow-wine inline-flex items-center gap-2 rounded-full bg-wine px-8 py-4 font-semibold text-white hover:brightness-110 transition text-base sm:text-lg"
-            >
-              Reservar mi boleta <span aria-hidden>📲</span>
-            </a>
+          <a href={whatsappCtaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-shine btn-glow-wine inline-flex items-center gap-3 rounded-full bg-wine px-9 py-5 font-bold text-white hover:brightness-110 transition text-lg sm:text-xl"
+          >
+            Ver precios y reservar <span aria-hidden>📲</span>
+          </a>
+          <p className="mt-3 text-xs sm:text-sm text-foreground/55">
+            Respuesta inmediata por WhatsApp · sin filas ni formularios
+          </p>
+
+          <div className="mt-8">
             <Countdown fechaISO={s.eventoFechaISO} />
           </div>
-          <p className="mt-5 text-xs sm:text-sm text-white/60 max-w-md">
-            {s.eventoCupo} · Escríbenos por WhatsApp y te contamos el valor de la boleta.
-          </p>
+          <p className="mt-5 text-xs sm:text-sm text-foreground/50 max-w-md">{s.eventoCupo}</p>
         </div>
       </section>
 
@@ -531,17 +502,27 @@ export default async function Home() {
             <h2 className="font-display text-3xl sm:text-4xl font-bold mb-6">
               Un ingreso ágil, seguro y sin filas
             </h2>
-            <p className="text-white/70 leading-relaxed mb-6">
+            <p className="text-white/70 leading-relaxed mb-7">
               Este año implementamos un sistema de registro con boleta digital y código QR, igual al que usan
               las grandes plataformas de eventos. Al registrarte recibirás tu boleta por correo y WhatsApp con
               un número único y un código QR que se valida en segundos en el punto de ingreso.
             </p>
-            <ul className="space-y-3 text-white/80 text-sm sm:text-base">
-              <li className="flex gap-3"><span className="text-green">✓</span> Escríbenos por WhatsApp y te contamos <strong className="text-white">el valor de la boleta y las formas de pago</strong>.</li>
-              <li className="flex gap-3"><span className="text-green">✓</span> No es personal: puede ser usada por cualquier persona (es transferible).</li>
-              <li className="flex gap-3"><span className="text-green">✓</span> El QR solo se usa para organizar el ingreso, agilizar filas y cuidar la seguridad de todos.</li>
-              <li className="flex gap-3"><span className="text-green">✓</span> Tus datos están protegidos conforme a la ley colombiana de protección de datos.</li>
-            </ul>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { icon: "💬", title: "Precio por WhatsApp", desc: "Te contamos el valor y las formas de pago al instante." },
+                { icon: "🔄", title: "Transferible", desc: "No es personal: la puede usar cualquier persona." },
+                { icon: "⚡", title: "Ingreso ágil", desc: "QR que se valida en segundos, sin filas." },
+                { icon: "🔒", title: "Datos protegidos", desc: "Conforme a la ley colombiana de protección de datos." },
+              ].map((f) => (
+                <div key={f.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 flex gap-3 items-start">
+                  <span className="text-2xl shrink-0" aria-hidden>{f.icon}</span>
+                  <div>
+                    <p className="font-semibold text-sm text-white">{f.title}</p>
+                    <p className="text-white/55 text-xs mt-0.5 leading-snug">{f.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-10 text-center">
             <div className="text-5xl mb-4">🎟️</div>

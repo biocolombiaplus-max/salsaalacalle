@@ -144,7 +144,7 @@ export default function CancionesSection({
       </div>
 
       <div className="relative max-w-3xl mx-auto grid md:grid-cols-2 gap-8">
-        <div className="rounded-2xl border border-black/10 bg-black/[0.03] p-6 sm:p-8">
+        <div className="rounded-3xl border border-black/10 bg-white shadow-[0_25px_60px_-30px_rgba(42,29,18,0.3)] p-6 sm:p-7">
           {status === "sent" ? (
             <div className="text-center py-4">
               <p className="text-2xl mb-3">🎶</p>
@@ -177,7 +177,7 @@ export default function CancionesSection({
                   maxLength={100}
                   required
                   placeholder="Ej: La Rebelión"
-                  className="w-full rounded-xl bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold transition"
+                  className="w-full rounded-xl bg-background border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
                 />
               </div>
               <div>
@@ -187,7 +187,7 @@ export default function CancionesSection({
                   onChange={(e) => setArtista(e.target.value)}
                   maxLength={80}
                   placeholder="Ej: Joe Arroyo"
-                  className="w-full rounded-xl bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold transition"
+                  className="w-full rounded-xl bg-background border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
                 />
               </div>
               <div>
@@ -199,7 +199,7 @@ export default function CancionesSection({
                   onChange={(e) => setNombre(e.target.value)}
                   maxLength={60}
                   placeholder="Ej: @juanito"
-                  className="w-full rounded-xl bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold transition"
+                  className="w-full rounded-xl bg-background border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
                 />
               </div>
               {/* Honeypot: invisible para personas, visible para bots de formularios. */}
@@ -224,51 +224,54 @@ export default function CancionesSection({
           )}
         </div>
 
-        <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-6 sm:p-8">
-          <p className="text-xs uppercase tracking-widest text-foreground/55 mb-4">Vota tu clásico favorito</p>
-          <div className="space-y-2.5">
+        <div className="rounded-3xl border border-black/10 bg-white shadow-[0_25px_60px_-30px_rgba(42,29,18,0.3)] p-5 sm:p-7">
+          <div className="flex items-center justify-between mb-4 px-1">
+            <p className="text-xs uppercase tracking-widest text-foreground/55 font-semibold">Vota tu clásico favorito</p>
+            {votedId && <span className="text-[11px] font-semibold text-green">¡Gracias! 🎉</span>}
+          </div>
+          <div className="space-y-2">
             {clasicos.map((c, i) => {
               const maxVotos = Math.max(1, ...clasicos.map((x) => x.votos));
               const pct = Math.round((c.votos / maxVotos) * 100);
               const isVoted = votedId === c.id;
               return (
-                <div key={c.id} className="relative rounded-xl border border-black/10 overflow-hidden">
-                  <div
-                    className="absolute inset-y-0 left-0 bg-green/15 transition-all duration-500"
-                    style={{ width: `${pct}%` }}
-                    aria-hidden
-                  />
-                  <div className="relative flex items-center gap-3 px-3 py-2.5">
-                    <Portada index={i} />
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-sm truncate">{c.cancion}</p>
-                      <p className="text-foreground/55 text-xs truncate">{c.artista}</p>
+                <div
+                  key={c.id}
+                  className={`flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition-colors ${
+                    isVoted ? "border-green/40 bg-green/[0.07]" : "border-black/[0.06] hover:border-gold/40"
+                  }`}
+                >
+                  <span className="w-5 shrink-0 text-center text-[11px] font-bold text-foreground/30">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <Portada index={i} />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-sm truncate">{c.cancion}</p>
+                    <p className="text-foreground/50 text-xs truncate mb-1.5">{c.artista}</p>
+                    <div className="h-1 max-w-[140px] rounded-full bg-black/[0.07] overflow-hidden">
+                      <div className="h-full rounded-full bg-green transition-all duration-500" style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="text-[11px] text-foreground/45 shrink-0 hidden sm:inline">
-                      {c.votos} {c.votos === 1 ? "voto" : "votos"}
-                    </span>
-                    <button
-                      onClick={() => handleVote(c.id)}
-                      disabled={!!votedId}
-                      aria-label={`Votar por ${c.cancion}`}
-                      className={`shrink-0 h-9 w-9 rounded-full flex items-center justify-center transition ${
-                        isVoted
-                          ? "bg-green text-[var(--ink)]"
-                          : "bg-black/[0.06] hover:bg-green/30 text-foreground disabled:opacity-30 disabled:hover:bg-black/[0.06]"
-                      }`}
-                    >
-                      {isVoted ? "✓" : "🤍"}
-                    </button>
                   </div>
+                  <span className="text-[11px] text-foreground/40 shrink-0 hidden sm:inline">
+                    {c.votos} {c.votos === 1 ? "voto" : "votos"}
+                  </span>
+                  <button
+                    onClick={() => handleVote(c.id)}
+                    disabled={!!votedId}
+                    aria-label={`Votar por ${c.cancion}`}
+                    className={`shrink-0 h-10 w-10 rounded-full flex items-center justify-center border text-lg transition ${
+                      isVoted
+                        ? "bg-green border-green text-[var(--ink)]"
+                        : "bg-white border-black/15 text-wine hover:border-wine hover:bg-wine/5 disabled:opacity-35"
+                    }`}
+                  >
+                    {isVoted ? "✓" : "♥"}
+                  </button>
                 </div>
               );
             })}
           </div>
-          {votedId ? (
-            <p className="text-xs text-green mt-4 text-center">¡Gracias por votar! 🎉</p>
-          ) : (
-            <p className="text-xs text-foreground/45 mt-4 text-center">Un voto por persona.</p>
-          )}
+          {!votedId && <p className="text-xs text-foreground/40 mt-4 text-center">Un voto por persona.</p>}
         </div>
       </div>
     </section>

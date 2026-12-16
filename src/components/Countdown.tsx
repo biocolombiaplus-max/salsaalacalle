@@ -63,12 +63,12 @@ export default function Countdown({ fechaISO }: { fechaISO: string }) {
       {items.map((it) => (
         <div
           key={it.label}
-          className="flex flex-col items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm"
+          className="flex flex-col items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-xl bg-black/[0.04] border border-black/10 backdrop-blur-sm"
         >
-          <span className="font-display text-xl sm:text-2xl font-bold text-gold tabular-nums">
+          <span className="font-display text-xl sm:text-2xl font-bold text-wine tabular-nums">
             {String(it.value).padStart(2, "0")}
           </span>
-          <span className="text-[10px] sm:text-xs uppercase tracking-widest text-white/60 mt-1">
+          <span className="text-[10px] sm:text-xs uppercase tracking-widest text-foreground/55 mt-1">
             {it.label}
           </span>
         </div>

@@ -617,18 +617,10 @@ export default function SettingsForm() {
               ))}
             </div>
             <input type="file" accept="image/*,video/*" multiple onChange={(e) => e.target.files && handleMultiUpload("heroImagenes", "hero", e.target.files)} className="text-xs text-white/60" />
-            <label className="flex items-start gap-2 text-xs text-white/70 mt-4">
-              <input
-                type="checkbox"
-                checked={settings.heroOcultarTitulo}
-                onChange={(e) => set("heroOcultarTitulo", e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-gold"
-              />
-              <span>
-                Ocultar el logo y el título sobre el hero — actívalo si la imagen que subiste ya es un flyer u
-                cartel oficial que trae su propio diseño (título, fecha, DJs), para que no se vea duplicado.
-              </span>
-            </label>
+            <p className="text-[11px] text-white/40 mt-3">
+              La primera imagen o video se muestra en una tarjeta propia al inicio de la página, sin recortar el
+              flyer — el título, fecha y botón de boletería van siempre debajo.
+            </p>
           </div>
 
           <div>

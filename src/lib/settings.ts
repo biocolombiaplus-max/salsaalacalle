@@ -30,7 +30,6 @@ export type SiteSettings = {
   colorSecundario: string;
   colorTerciario: string;
   heroImagenes: string[];
-  heroOcultarTitulo: boolean;
   galeriaImagenes: string[];
   boletaFondoUrl: string;
   sobreImagenUrl: string;
@@ -87,7 +86,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   colorSecundario: "#B8862E",
   colorTerciario: "#51692F",
   heroImagenes: ["/brand/hero-tardeo-salsero.jpg"],
-  heroOcultarTitulo: true,
   galeriaImagenes: [],
   boletaFondoUrl: "",
   sobreImagenUrl: "",
