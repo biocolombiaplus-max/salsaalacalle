@@ -154,7 +154,7 @@ export default function CancionesSection({
               </p>
               <button
                 onClick={handleShare}
-                className="btn-shine inline-flex items-center gap-2 rounded-full bg-wine px-6 py-3 font-semibold text-white hover:brightness-110 transition text-sm mb-3"
+                className="btn-shine btn-glow-cta inline-flex items-center gap-2 rounded-full bg-cta px-6 py-3 font-semibold text-white hover:brightness-110 transition text-sm mb-3"
               >
                 Compartir en Instagram <span aria-hidden>📲</span>
               </button>
@@ -216,7 +216,7 @@ export default function CancionesSection({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="btn-shine w-full inline-flex items-center justify-center gap-2 rounded-full bg-wine px-6 py-3 font-semibold text-white hover:brightness-110 transition text-sm disabled:opacity-60"
+                className="btn-shine btn-glow-cta w-full inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 font-semibold text-white hover:brightness-110 transition text-sm disabled:opacity-60"
               >
                 {status === "sending" ? "Enviando..." : "Enviar mi canción"} <span aria-hidden>🎵</span>
               </button>

@@ -21,6 +21,7 @@ export type SiteSettings = {
   eventoDireccion: string;
   eventoCiudad: string;
   googleMapsUrl: string;
+  lugarInstagramUrl: string;
   eventoDescripcion: string;
   eventoCupo: string;
   eventoPrograma: ProgramaItem[];
@@ -68,7 +69,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   eventoLugar: "Epicco Restaurante Bar",
   eventoDireccion: "Calle 17 # 2E-41, Barrio Caobos, Cúcuta",
   eventoCiudad: "Cúcuta",
-  googleMapsUrl: "",
+  googleMapsUrl: "https://share.google/2ovVO9HcRydB2wU5n",
+  lugarInstagramUrl: "",
   eventoDescripcion:
     "Salsa a la Calle se viste de gala para un tardeo diferente: una tarde elegante entre palmeras, buena mesa y la mejor salsa en vivo, en el ambiente acogedor de Epicco Restaurante Bar. Baila, comparte y disfruta de principio a fin en un espacio pensado para pasarla increíble.",
   eventoCupo: "Cupos limitados",

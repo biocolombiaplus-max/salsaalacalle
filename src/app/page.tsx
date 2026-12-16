@@ -135,12 +135,6 @@ export default async function Home() {
 
       {/* HERO */}
       <section className="relative bg-background overflow-hidden pt-14 sm:pt-20">
-        <div className="flex justify-center pt-4 pb-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gradient-to-r from-gold/10 via-gold/25 to-gold/10 text-wine text-xs sm:text-sm font-bold uppercase tracking-[0.15em] px-4 sm:px-5 py-2 shadow-[0_6px_16px_-8px_rgba(184,134,46,0.5)]">
-            ✨ Nueva edición
-          </span>
-        </div>
-
         {(heroImg || s.logoUrl) && (
           <div className="relative w-full sm:max-w-2xl sm:mx-auto aspect-[1290/1536]">
             <div className="absolute inset-0 bg-background" aria-hidden />
@@ -184,34 +178,30 @@ export default async function Home() {
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-20 sm:pt-24 pb-10 sm:pb-16">
-          <div className="flex flex-wrap justify-center items-center gap-3 mb-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold">
-              📅 {s.eventoFechaTexto}
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold">
-              🕓 {s.eventoHoraTexto}
-            </span>
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-16 sm:pt-20 pb-8 sm:pb-14">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-2.5 gap-y-1 rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-2.5 mb-6 text-foreground/85 text-[13px] sm:text-base font-semibold max-w-full">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">📅 {s.eventoFechaTexto}</span>
+            <span className="text-foreground/25" aria-hidden>·</span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">🕓 {s.eventoHoraTexto}</span>
+            <span className="text-foreground/25" aria-hidden>·</span>
             {s.googleMapsUrl ? (
               <a
                 href={s.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold hover:border-wine/40 hover:text-wine transition-colors"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-cta transition-colors underline decoration-foreground/20 underline-offset-2"
               >
                 📍 {s.eventoLugar}
               </a>
             ) : (
-              <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-foreground/85 text-sm sm:text-base font-semibold">
-                📍 {s.eventoLugar}
-              </span>
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">📍 {s.eventoLugar}</span>
             )}
           </div>
 
           <a href={whatsappCtaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine btn-glow-wine inline-flex items-center gap-3 rounded-full bg-wine px-10 py-5 font-bold text-white hover:brightness-110 transition text-xl sm:text-2xl"
+            className="btn-shine btn-glow-cta inline-flex items-center gap-3 rounded-full bg-cta px-10 py-5 font-bold text-white hover:brightness-110 transition text-xl sm:text-2xl"
           >
             Ver precios y reservar <span aria-hidden>📲</span>
           </a>
@@ -352,35 +342,60 @@ export default async function Home() {
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
+        <div className="relative max-w-5xl mx-auto grid grid-cols-2 gap-4 sm:gap-6 mt-12">
           {[
             { title: "Fecha", value: s.eventoFechaTexto, icon: "📅" },
             { title: "Hora", value: s.eventoHoraTexto, icon: "🕓" },
-            { title: "Lugar", value: `${s.eventoLugar} · ${s.eventoDireccion}`, icon: "📍" },
           ].map((it) => (
-            <div key={it.title} className="rounded-2xl border border-black/10 bg-black/[0.03] p-8 text-center flex flex-col">
-              <div className="text-3xl mb-4">{it.icon}</div>
-              <p className="uppercase tracking-widest text-xs text-gold mb-2">{it.title}</p>
-              <p className="text-foreground/90 font-medium">{it.value}</p>
-              {it.title === "Lugar" && s.googleMapsUrl && (
+            <div key={it.title} className="rounded-2xl border border-black/10 bg-black/[0.03] p-6 sm:p-8 text-center flex flex-col items-center">
+              <div className="h-14 w-14 rounded-full bg-gradient-to-br from-gold/20 to-wine/10 ring-1 ring-gold/30 flex items-center justify-center text-2xl mb-3">
+                {it.icon}
+              </div>
+              <p className="uppercase tracking-widest text-[11px] text-gold mb-1.5 font-semibold">{it.title}</p>
+              <p className="text-foreground/90 font-semibold text-sm sm:text-base">{it.value}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* CÓMO LLEGAR: destacado aparte, para quienes no conocen el lugar */}
+        <div className="relative max-w-5xl mx-auto mt-6">
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-gold/30 bg-gradient-to-br from-wine/[0.07] via-black/[0.02] to-green/[0.07] p-8 sm:p-10 text-center">
+            <div className="mx-auto h-16 w-16 rounded-full bg-gradient-to-br from-gold/25 to-wine/15 ring-1 ring-gold/40 flex items-center justify-center text-3xl mb-4" aria-hidden>
+              📍
+            </div>
+            <p className="uppercase tracking-widest text-xs text-gold mb-2 font-semibold">Cómo llegar</p>
+            <p className="font-display text-2xl sm:text-3xl font-bold mb-1">{s.eventoLugar}</p>
+            <p className="text-foreground/65 text-sm sm:text-base mb-7">{s.eventoDireccion}</p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {s.googleMapsUrl && (
                 <a
                   href={s.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-1.5 mx-auto rounded-full border border-gold/40 text-gold text-xs font-semibold px-4 py-2 hover:bg-gold hover:text-[var(--ink)] transition"
+                  className="btn-shine btn-glow-cta inline-flex items-center gap-2 rounded-full bg-cta px-6 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
                 >
-                  Cómo llegar →
+                  Ver ubicación en Google Maps <span aria-hidden>🗺️</span>
+                </a>
+              )}
+              {s.lugarInstagramUrl && (
+                <a
+                  href={s.lugarInstagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/50 text-gold px-6 py-3.5 font-semibold text-sm sm:text-base hover:bg-gold hover:text-[var(--ink)] transition"
+                >
+                  Ver {s.eventoLugar} en Instagram <span aria-hidden>📸</span>
                 </a>
               )}
             </div>
-          ))}
+          </div>
         </div>
 
         <div className="relative flex justify-center mt-12">
           <a href={whatsappCtaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine btn-glow-wine inline-flex items-center gap-2 rounded-full bg-wine px-7 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
+            className="btn-shine btn-glow-cta inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
           >
             Reservar mi boleta <span aria-hidden>📲</span>
           </a>
@@ -500,7 +515,7 @@ export default async function Home() {
             <a href={whatsappCtaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shine btn-glow-wine inline-flex items-center gap-2 rounded-full bg-wine px-7 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
+              className="btn-shine btn-glow-cta inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
             >
               Reservar mi boleta <span aria-hidden>📲</span>
             </a>
@@ -649,7 +664,7 @@ export default async function Home() {
         <a href={whatsappCtaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-shine btn-glow-wine relative inline-flex items-center gap-2 rounded-full bg-wine px-10 py-5 font-semibold text-white text-lg hover:brightness-110 transition"
+          className="btn-shine btn-glow-cta relative inline-flex items-center gap-2 rounded-full bg-cta px-10 py-5 font-semibold text-white text-lg hover:brightness-110 transition"
         >
           Reservar mi boleta <span aria-hidden>📲</span>
         </a>

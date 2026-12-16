@@ -361,6 +361,20 @@ export default function SettingsForm() {
             </Field>
           </div>
           <div className="sm:col-span-2">
+            <Field label="Instagram del lugar (botón 'Ver Instagram', ej. del restaurante)">
+              <input
+                className={inputClass}
+                value={settings.lugarInstagramUrl}
+                onChange={(e) => set("lugarInstagramUrl", e.target.value)}
+                placeholder="https://instagram.com/epicco..."
+              />
+              <p className="text-[11px] text-white/40 mt-2">
+                Útil cuando el evento es en un local que la gente no conoce (ej. un restaurante): así pueden ver
+                fotos, el menú y el ambiente antes de ir. Déjalo vacío para no mostrar el botón.
+              </p>
+            </Field>
+          </div>
+          <div className="sm:col-span-2">
             <Field label="Descripción del evento">
               <textarea
                 className={`${inputClass} min-h-28`}

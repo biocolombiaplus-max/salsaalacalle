@@ -9,6 +9,7 @@
   --ink: #2a1d12;
   --dark: #241509;
   --wine-bright: #c2593d;
+  --cta: #e24a1f;
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 }
@@ -68,6 +69,8 @@ body {
 .text-wine { color: var(--wine); }
 .text-wine-bright { color: var(--wine-bright); }
 .bg-wine { background-color: var(--wine); }
+.text-cta { color: var(--cta); }
+.bg-cta { background-color: var(--cta); }
 .text-green { color: var(--green); }
 .bg-green { background-color: var(--green); }
 .border-green { border-color: var(--green); }
@@ -118,6 +121,14 @@ body {
 }
 .btn-glow-wine {
   animation: btn-glow-wine 2.2s ease-in-out infinite;
+}
+
+@keyframes btn-glow-cta {
+  0%, 100% { box-shadow: 0 10px 30px -8px rgba(226,74,31,0.55); }
+  50% { box-shadow: 0 12px 46px -4px rgba(226,74,31,0.85), 0 0 28px 4px rgba(226,74,31,0.4); }
+}
+.btn-glow-cta {
+  animation: btn-glow-cta 2.2s ease-in-out infinite;
 }
 
 @keyframes btn-glow-gold {
@@ -172,6 +183,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .btn-shine::after,
   .btn-glow-wine,
+  .btn-glow-cta,
   .btn-glow-gold,
   .btn-glow-green,
   .gratis-badge,
