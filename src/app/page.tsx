@@ -313,7 +313,7 @@ export default async function Home() {
                 className="absolute -inset-4 sm:-inset-6 rounded-[2.25rem] bg-gradient-to-br from-wine/40 via-gold/25 to-green/25 blur-2xl opacity-70"
                 aria-hidden
               />
-              <div className="relative aspect-[9/16] rounded-[1.75rem] overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] ring-1 ring-gold/30">
+              <div className="relative aspect-square rounded-[1.75rem] overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] ring-1 ring-gold/30">
                 <Image
                   src={s.sobreImagenUrl}
                   alt={s.eventoEdicion}
