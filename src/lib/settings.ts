@@ -70,7 +70,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   eventoDireccion: "Calle 17 # 2E-41, Barrio Caobos, Cúcuta",
   eventoCiudad: "Cúcuta",
   googleMapsUrl: "https://share.google/2ovVO9HcRydB2wU5n",
-  lugarInstagramUrl: "",
+  lugarInstagramUrl: "https://instagram.com/epiccorestaurante",
   eventoDescripcion:
     "Salsa a la Calle se viste de gala para un tardeo diferente: una tarde elegante entre palmeras, buena mesa y la mejor salsa en vivo, en el ambiente acogedor de Epicco Restaurante Bar. Baila, comparte y disfruta de principio a fin en un espacio pensado para pasarla increíble.",
   eventoCupo: "Cupos limitados",
