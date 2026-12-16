@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
-import { isVideoUrl } from "@/lib/media";
 
 const playfair = Playfair_Display({
   variable: "--font-display",
@@ -33,12 +32,14 @@ function absoluteUrl(path: string): string {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const title = `${settings.eventoNombre} · ${settings.eventoEdicion}`;
-  // La vista previa de WhatsApp/Facebook usa el logo de la marca primero
-  // (identidad reconocible, como hacen las grandes marcas); si no hay logo,
-  // cae a una foto del hero (nunca un video: esas vistas previas necesitan
-  // una imagen estática).
-  const heroForPreview = settings.heroImagenes.find((url) => !isVideoUrl(url));
-  const previewImage = absoluteUrl(settings.logoUrl || heroForPreview || "");
+  // La vista previa de WhatsApp/Facebook usa una tarjeta fija de 1200x630
+  // (el tamaño estándar que esperan estas plataformas), con el logo de la
+  // marca ya compuesto sobre fondo negro. Un ancho/alto declarado que no
+  // coincida con el archivo real hace que WhatsApp descarte la imagen y
+  // muestre un recuadro vacío, así que esta imagen se genera con esas
+  // medidas exactas en vez de reutilizar el logo o una foto del hero
+  // (que pueden tener cualquier proporción).
+  const previewImage = absoluteUrl("/brand/og-image.png");
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -52,13 +53,13 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: settings.eventoNombre,
       locale: "es_CO",
       type: "website",
-      images: previewImage ? [{ url: previewImage, width: 1200, height: 1200, alt: title }] : undefined,
+      images: [{ url: previewImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: settings.eventoDescripcion,
-      images: previewImage ? [previewImage] : undefined,
+      images: [previewImage],
     },
   };
 }
