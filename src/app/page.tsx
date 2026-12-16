@@ -160,27 +160,19 @@ export default async function Home() {
         </div>
 
         {(heroImg || s.logoUrl) && (
-          <div className="relative w-full h-[42vh] min-h-[300px] max-h-[480px] sm:h-[58vh] sm:max-h-[640px]">
+          <div className="relative w-full h-[56vh] min-h-[400px] max-h-[620px] sm:h-[72vh] sm:max-h-[780px]">
             {heroImg && heroIsVideo ? (
-              <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover object-top" />
+              <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
             ) : heroImg ? (
-              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="100vw" className="object-cover object-top" />
+              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="100vw" className="object-cover" />
             ) : (
               <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="100vw" className="object-contain p-10 bg-[var(--dark)]" />
             )}
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" aria-hidden />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/75 to-transparent" aria-hidden />
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-6 sm:pt-7 pb-10 sm:pb-16">
-          <p className="uppercase tracking-[0.3em] text-gold text-xs sm:text-sm font-semibold mb-2">
-            {s.eventoCiudad} · Norte de Santander
-          </p>
-          <h1 className="font-display font-extrabold leading-[0.95] text-5xl sm:text-7xl md:text-8xl text-foreground">
-            {s.eventoNombre}
-          </h1>
-          <p className="font-script text-4xl sm:text-6xl text-wine mt-1 mb-4">{s.eventoEdicion}</p>
-
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-1 sm:pt-2 pb-10 sm:pb-16">
           <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-1.5 mb-6 text-foreground/80 text-sm sm:text-lg font-medium">
             <span className="flex items-center gap-1.5">📅 {s.eventoFechaTexto}</span>
             <span className="flex items-center gap-1.5">🕓 {s.eventoHoraTexto}</span>
