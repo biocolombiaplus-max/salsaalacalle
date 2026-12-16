@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getSettings, type Patrocinador } from "@/lib/settings";
 import { isVideoUrl } from "@/lib/media";
 import { whiteOutlineFilter } from "@/lib/sponsorLogo";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 import Countdown from "@/components/Countdown";
 import RegistroModal from "@/components/RegistroModal";
 import CancionesSection from "@/components/CancionesSection";
@@ -63,10 +64,16 @@ export default async function Home() {
   const socials = (Object.keys(SOCIAL_ICONS) as (keyof typeof SOCIAL_ICONS)[])
     .map((key) => ({ key, label: SOCIAL_ICONS[key], url: s[key] as string }))
     .filter((x) => x.url);
+  const whatsappCtaUrl =
+    buildWhatsappLink(
+      s.redesWhatsapp || s.contactoTelefono,
+      `Hola! Quiero saber los costos de la boletería para ${s.eventoNombre} · ${s.eventoEdicion} 🙌`
+    ) ?? "#registro";
 
   return (
     <main className="bg-background text-foreground touch-pan-y overflow-x-hidden">
       <Snowfall />
+      <div className="fixed top-0 inset-x-0 z-[51] h-1 bg-gradient-to-r from-gold via-wine to-green" aria-hidden />
       {/* BANNER DE PATROCINADORES (reemplaza la barra de navegación superior) */}
       <header className="fixed top-0 inset-x-0 z-50 overflow-hidden border-b border-gold/20 backdrop-blur-sm">
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--dark)] to-[#150c04]" />
@@ -150,8 +157,10 @@ export default async function Home() {
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(184,134,46,0.22),transparent_55%),linear-gradient(135deg,#3a2a16_0%,#2a1a0d_45%,#1a1006_100%)]" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-black/45" />
+          <div className="absolute top-5 left-5 sm:top-8 sm:left-8 h-10 w-10 border-t-2 border-l-2 border-gold/80 rounded-tl-xl pointer-events-none" aria-hidden />
+          <div className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 h-10 w-10 border-b-2 border-r-2 border-gold/80 rounded-br-xl pointer-events-none" aria-hidden />
         </div>
 
         {!s.heroOcultarTitulo && s.logoUrl && (
@@ -174,6 +183,9 @@ export default async function Home() {
         )}
 
         <div className={`relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8 pb-12 ${s.heroOcultarTitulo ? "pt-6" : "pt-40"}`}>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 backdrop-blur-sm text-gold text-[11px] sm:text-xs font-semibold uppercase tracking-widest px-3 py-1 mb-4">
+            ✨ Nueva edición
+          </span>
           {!s.heroOcultarTitulo && (
             <>
               <p className="uppercase tracking-[0.35em] text-gold text-xs sm:text-sm mb-4">
@@ -204,15 +216,17 @@ export default async function Home() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#registro"
+            <a href={whatsappCtaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-shine btn-glow-wine inline-flex items-center gap-2 rounded-full bg-wine px-8 py-4 font-semibold text-white hover:brightness-110 transition text-base sm:text-lg"
             >
-              Reservar mi boleta <span className="gratis-badge text-gold text-lg sm:text-xl">GRATIS</span>
+              Reservar mi boleta <span aria-hidden>📲</span>
             </a>
             <Countdown fechaISO={s.eventoFechaISO} />
           </div>
           <p className="mt-5 text-xs sm:text-sm text-white/60 max-w-md">
-            Entrada libre · {s.eventoCupo} · Registro con QR de ingreso, sin filas ni costo.
+            {s.eventoCupo} · Escríbenos por WhatsApp y te contamos el valor de la boleta.
           </p>
         </div>
       </section>
@@ -368,10 +382,12 @@ export default async function Home() {
         </div>
 
         <div className="relative flex justify-center mt-12">
-          <a href="#registro"
+          <a href={whatsappCtaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-shine btn-glow-wine inline-flex items-center gap-2 rounded-full bg-wine px-7 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
           >
-            Reservar mi boleta <span className="gratis-badge text-gold text-base sm:text-lg">GRATIS</span>
+            Reservar mi boleta <span aria-hidden>📲</span>
           </a>
         </div>
       </section>
@@ -430,10 +446,12 @@ export default async function Home() {
                 <li className="flex gap-3"><span className="text-green">✓</span> Se entrega antes de Navidad a niños de Cúcuta.</li>
                 <li className="flex gap-3"><span className="text-green">✓</span> No reemplaza tu boleta — es un gesto extra desde el corazón.</li>
               </ul>
-              <a href="#registro"
+              <a href={whatsappCtaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-shine btn-glow-green mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-4 font-semibold text-[var(--ink)] hover:brightness-110 transition text-sm sm:text-base"
               >
-                Apoyaré esta iniciativa y quiero mi boleta <span className="gratis-badge text-gold text-base sm:text-lg">GRATIS</span>
+                Apoyaré esta iniciativa y quiero mi boleta <span aria-hidden>📲</span>
               </a>
             </div>
           </div>
@@ -484,10 +502,12 @@ export default async function Home() {
             </div>
           </div>
           <div className="relative flex justify-center mt-12">
-            <a href="#registro"
+            <a href={whatsappCtaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-shine btn-glow-wine inline-flex items-center gap-2 rounded-full bg-wine px-7 py-3.5 font-semibold text-white text-sm sm:text-base hover:brightness-110 transition"
             >
-              Reservar mi boleta <span className="gratis-badge text-gold text-base sm:text-lg">GRATIS</span>
+              Reservar mi boleta <span aria-hidden>📲</span>
             </a>
           </div>
         </section>
@@ -517,7 +537,7 @@ export default async function Home() {
               un número único y un código QR que se valida en segundos en el punto de ingreso.
             </p>
             <ul className="space-y-3 text-white/80 text-sm sm:text-base">
-              <li className="flex gap-3"><span className="text-green">✓</span> Tu boleta <strong className="text-white">no tiene ningún costo</strong>.</li>
+              <li className="flex gap-3"><span className="text-green">✓</span> Escríbenos por WhatsApp y te contamos <strong className="text-white">el valor de la boleta y las formas de pago</strong>.</li>
               <li className="flex gap-3"><span className="text-green">✓</span> No es personal: puede ser usada por cualquier persona (es transferible).</li>
               <li className="flex gap-3"><span className="text-green">✓</span> El QR solo se usa para organizar el ingreso, agilizar filas y cuidar la seguridad de todos.</li>
               <li className="flex gap-3"><span className="text-green">✓</span> Tus datos están protegidos conforme a la ley colombiana de protección de datos.</li>
@@ -525,12 +545,14 @@ export default async function Home() {
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-10 text-center">
             <div className="text-5xl mb-4">🎟️</div>
-            <p className="font-display text-2xl font-bold mb-2">Boleta 100% gratuita</p>
-            <p className="text-white/60 text-sm mb-8">Regístrate en menos de un minuto y recibe tu invitación al instante.</p>
-            <a href="#registro"
+            <p className="font-display text-2xl font-bold mb-2">Reserva tu boleta hoy</p>
+            <p className="text-white/60 text-sm mb-8">Escríbenos por WhatsApp y te contamos el precio al instante.</p>
+            <a href={whatsappCtaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-shine btn-glow-gold inline-flex items-center justify-center gap-2 rounded-full bg-gold text-[var(--ink)] font-semibold px-8 py-4 hover:brightness-110 transition w-full sm:w-auto"
             >
-              Quiero mi boleta <span className="gratis-badge text-wine text-lg sm:text-xl">GRATIS</span>
+              Quiero mi boleta <span aria-hidden>📲</span>
             </a>
             <p className="mt-4 text-[11px] text-white/40">
               Tratamos tus datos según la{" "}
@@ -596,10 +618,12 @@ export default async function Home() {
             </div>
           </div>
           <div className="relative flex justify-center mt-12">
-            <a href="#registro"
+            <a href={whatsappCtaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-shine inline-flex items-center gap-2 rounded-full border border-gold/40 text-gold font-semibold text-sm px-7 py-3.5 hover:bg-gold hover:text-[var(--ink)] transition"
             >
-              Reservar mi boleta <span className="gratis-badge text-base sm:text-lg">GRATIS</span>
+              Reservar mi boleta <span aria-hidden>📲</span>
             </a>
           </div>
         </section>
@@ -617,10 +641,12 @@ export default async function Home() {
         <h2 className="relative font-display text-3xl sm:text-6xl font-bold mb-8 max-w-3xl mx-auto">
           No te quedes por fuera de {s.eventoEdicion}
         </h2>
-        <a href="#registro"
+        <a href={whatsappCtaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn-shine btn-glow-wine relative inline-flex items-center gap-2 rounded-full bg-wine px-10 py-5 font-semibold text-white text-lg hover:brightness-110 transition"
         >
-          Reservar mi boleta <span className="gratis-badge text-gold text-xl sm:text-2xl">GRATIS</span>
+          Reservar mi boleta <span aria-hidden>📲</span>
         </a>
       </section>
 
@@ -716,6 +742,7 @@ export default async function Home() {
           </Link>
         </div>
       </footer>
+      <div className="h-1.5 w-full bg-gradient-to-r from-gold via-wine to-green" aria-hidden />
 
       <RegistroModal eventoNombre={s.eventoNombre} eventoEdicion={s.eventoEdicion} />
     </main>

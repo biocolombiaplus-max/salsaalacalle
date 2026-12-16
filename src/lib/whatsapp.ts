@@ -9,6 +9,12 @@ function normalizePhone(raw: string): string {
   return digits;
 }
 
+export function buildWhatsappLink(rawNumber: string, message: string): string | null {
+  const digits = rawNumber.replace(/\D/g, "");
+  if (!digits) return null;
+  return `https://wa.me/${normalizePhone(digits)}?text=${encodeURIComponent(message)}`;
+}
+
 async function uploadMedia(phoneNumberId: string, token: string, png: Buffer): Promise<string> {
   const form = new FormData();
   form.append("messaging_product", "whatsapp");

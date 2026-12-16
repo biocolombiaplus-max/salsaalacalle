@@ -156,16 +156,17 @@ body {
 .snowflake {
   position: absolute;
   top: -10px;
-  border-radius: 50%;
-  background: rgba(184, 134, 46, 0.55);
+  border-radius: 2px;
+  background: linear-gradient(135deg, rgba(246, 223, 160, 0.85), rgba(184, 134, 46, 0.65));
+  box-shadow: 0 0 6px 0 rgba(184, 134, 46, 0.5);
   will-change: transform;
   animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 @keyframes snow-fall {
-  from { transform: translate3d(0, -10vh, 0); }
-  to { transform: translate3d(var(--snow-drift, 20px), 110vh, 0); }
+  from { transform: translate3d(0, -10vh, 0) rotate(45deg); }
+  to { transform: translate3d(var(--snow-drift, 20px), 110vh, 0) rotate(405deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
