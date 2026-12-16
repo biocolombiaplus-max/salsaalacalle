@@ -75,30 +75,12 @@ export default async function Home() {
       <Snowfall />
       <div className="fixed top-0 inset-x-0 z-[51] h-1 bg-gradient-to-r from-gold via-wine to-green" aria-hidden />
 
-      {/* BARRA DE MARCA (logo + acceso rápido a WhatsApp) */}
-      <div className="fixed top-0 inset-x-0 z-50 h-12 sm:h-14 bg-[var(--dark)] flex items-center justify-between px-4 sm:px-6">
-        {s.logoUrl && (
-          <div className="relative h-7 sm:h-9 w-32 sm:w-40">
-            <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="160px" className="object-contain object-left" />
-          </div>
-        )}
-        <a
-          href={whatsappCtaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Escríbenos por WhatsApp"
-          className="shrink-0 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-green flex items-center justify-center text-base shadow-md hover:brightness-110 transition"
-        >
-          📲
-        </a>
-      </div>
-
-      {/* BANNER DE PATROCINADORES */}
-      <header className="fixed top-12 sm:top-14 inset-x-0 z-40 overflow-hidden border-b border-gold/20 backdrop-blur-sm">
+      {/* BANNER DE PATROCINADORES (+ acceso rápido a WhatsApp) */}
+      <header className="fixed top-0 inset-x-0 z-50 overflow-hidden border-b border-gold/20 backdrop-blur-sm">
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--dark)] to-[#150c04]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" aria-hidden />
         {patrocinadoresTodos.length > 0 ? (
-          <div className="relative flex items-center gap-4 h-12 sm:h-16 px-3 sm:px-6">
+          <div className="relative flex items-center gap-4 h-12 sm:h-16 pl-3 sm:pl-6 pr-14 sm:pr-16">
             <span className="shrink-0 hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] ring-1 ring-gold/20 text-gold/90 text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-gold pulse-dot" aria-hidden />
               Patrocinadores
@@ -145,14 +127,23 @@ export default async function Home() {
             </div>
           </div>
         ) : (
-          <p className="relative text-center text-white font-display text-sm sm:text-base tracking-wide px-4 py-2.5">
+          <p className="relative text-center text-white font-display text-sm sm:text-base tracking-wide px-4 py-2.5 pr-14 sm:pr-16">
             {s.eventoNombre} · {s.eventoEdicion}
           </p>
         )}
+        <a
+          href={whatsappCtaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escríbenos por WhatsApp"
+          className="absolute top-1/2 -translate-y-1/2 right-3 sm:right-5 z-10 shrink-0 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-green flex items-center justify-center text-base shadow-md hover:brightness-110 transition"
+        >
+          📲
+        </a>
       </header>
 
       {/* HERO */}
-      <section className="relative bg-background overflow-hidden pt-[96px] sm:pt-[120px]">
+      <section className="relative bg-background overflow-hidden pt-14 sm:pt-20">
         <div className="flex justify-center pt-3 pb-2.5">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 text-wine text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1.5">
             ✨ Nueva edición
@@ -160,19 +151,33 @@ export default async function Home() {
         </div>
 
         {(heroImg || s.logoUrl) && (
-          <div className="relative w-full h-[56vh] min-h-[400px] max-h-[620px] sm:h-[72vh] sm:max-h-[780px]">
+          <div className="relative w-full sm:max-w-2xl sm:mx-auto aspect-[1290/1536]">
             {heroImg && heroIsVideo ? (
               <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
             ) : heroImg ? (
-              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="100vw" className="object-cover" />
+              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="(max-width: 640px) 100vw, 672px" className="object-cover" />
             ) : (
               <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="100vw" className="object-contain p-10 bg-[var(--dark)]" />
             )}
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/75 to-transparent" aria-hidden />
+            <div
+              className="absolute inset-x-0 bottom-0 h-[32%]"
+              style={{
+                background:
+                  "linear-gradient(to top, rgba(246,236,217,1) 0%, rgba(246,236,217,1) 16%, rgba(246,236,217,0.85) 36%, rgba(246,236,217,0.55) 58%, rgba(246,236,217,0.2) 80%, rgba(246,236,217,0) 100%)",
+              }}
+              aria-hidden
+            />
+            {s.logoUrl && (
+              <div className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 z-10">
+                <div className="relative h-24 w-24 sm:h-32 sm:w-32 rounded-full bg-[var(--dark)] shadow-[0_18px_40px_-10px_rgba(42,29,18,0.45)] ring-4 ring-background">
+                  <Image src={s.logoUrl} alt={s.eventoNombre} fill sizes="128px" className="object-contain p-4" />
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-1 sm:pt-2 pb-10 sm:pb-16">
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-16 sm:pt-20 pb-10 sm:pb-16">
           <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-1.5 mb-6 text-foreground/80 text-sm sm:text-lg font-medium">
             <span className="flex items-center gap-1.5">📅 {s.eventoFechaTexto}</span>
             <span className="flex items-center gap-1.5">🕓 {s.eventoHoraTexto}</span>
