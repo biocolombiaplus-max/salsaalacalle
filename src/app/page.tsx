@@ -133,72 +133,64 @@ export default async function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative bg-background overflow-hidden pt-24 sm:pt-28 pb-14 sm:pb-20 px-5 sm:px-8">
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 text-wine text-[11px] sm:text-xs font-semibold uppercase tracking-widest px-3 py-1 mb-6">
-            ✨ Nueva edición
-          </span>
+      <section className="relative bg-background overflow-hidden pt-14 sm:pt-20">
+        {(heroImg || s.logoUrl) && (
+          <div className="relative w-full h-[40vh] min-h-[280px] max-h-[460px] sm:h-[58vh] sm:max-h-[640px]">
+            {heroImg && heroIsVideo ? (
+              <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+            ) : heroImg ? (
+              <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="100vw" className="object-cover" />
+            ) : (
+              <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="100vw" className="object-contain p-10 bg-[var(--dark)]" />
+            )}
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent" aria-hidden />
+            <span className="absolute top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-background/90 backdrop-blur-sm text-wine text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1.5 shadow-lg">
+              ✨ Nueva edición
+            </span>
+          </div>
+        )}
 
-          {(heroImg || s.logoUrl) && (
-            <div className="relative w-full max-w-[280px] sm:max-w-sm mb-8">
-              <div
-                className="absolute -inset-3 sm:-inset-4 rounded-[2rem] bg-gradient-to-br from-wine/35 via-gold/35 to-green/30 blur-2xl opacity-80"
-                aria-hidden
-              />
-              <div className="relative aspect-[1290/1536] rounded-[1.75rem] overflow-hidden shadow-[0_25px_60px_-15px_rgba(42,29,18,0.35)] ring-1 ring-gold/40 bg-[var(--dark)]">
-                {heroImg && heroIsVideo ? (
-                  <video src={heroImg} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
-                ) : heroImg ? (
-                  <Image src={heroImg} alt={s.eventoEdicion} fill priority quality={95} sizes="(max-width: 640px) 280px, 384px" className="object-cover" />
-                ) : (
-                  <Image src={s.logoUrl} alt={s.eventoNombre} fill priority sizes="(max-width: 640px) 280px, 384px" className="object-contain p-8" />
-                )}
-                <div className="absolute top-3 left-3 h-8 w-8 border-t-2 border-l-2 border-gold/80 rounded-tl-lg pointer-events-none" aria-hidden />
-                <div className="absolute bottom-3 right-3 h-8 w-8 border-b-2 border-r-2 border-gold/80 rounded-br-lg pointer-events-none" aria-hidden />
-              </div>
-            </div>
-          )}
-
-          <p className="uppercase tracking-[0.35em] text-gold text-xs sm:text-sm mb-3">
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-5 sm:pt-7 pb-10 sm:pb-16">
+          <p className="uppercase tracking-[0.3em] text-gold text-xs sm:text-sm font-semibold mb-2">
             {s.eventoCiudad} · Norte de Santander
           </p>
-          <h1 className="font-display font-extrabold leading-[0.95] text-4xl sm:text-6xl md:text-7xl text-foreground">
+          <h1 className="font-display font-extrabold leading-[0.95] text-5xl sm:text-7xl md:text-8xl text-foreground">
             {s.eventoNombre}
           </h1>
-          <p className="font-script text-3xl sm:text-4xl text-wine mt-1 mb-6">{s.eventoEdicion}</p>
+          <p className="font-script text-4xl sm:text-6xl text-wine mt-1 mb-4">{s.eventoEdicion}</p>
 
-          <div className="flex flex-wrap justify-center items-center gap-5 mb-8 text-foreground/80 text-sm sm:text-base">
-            <span className="flex items-center gap-2">📅 {s.eventoFechaTexto}</span>
-            <span className="flex items-center gap-2">🕓 {s.eventoHoraTexto}</span>
+          <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-1.5 mb-6 text-foreground/80 text-sm sm:text-lg font-medium">
+            <span className="flex items-center gap-1.5">📅 {s.eventoFechaTexto}</span>
+            <span className="flex items-center gap-1.5">🕓 {s.eventoHoraTexto}</span>
             {s.googleMapsUrl ? (
               <a
                 href={s.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-wine transition-colors underline decoration-foreground/20 underline-offset-4"
+                className="flex items-center gap-1.5 hover:text-wine transition-colors underline decoration-foreground/20 underline-offset-4"
               >
                 📍 {s.eventoLugar}
               </a>
             ) : (
-              <span className="flex items-center gap-2">📍 {s.eventoLugar}</span>
+              <span className="flex items-center gap-1.5">📍 {s.eventoLugar}</span>
             )}
           </div>
 
           <a href={whatsappCtaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine btn-glow-wine inline-flex items-center gap-3 rounded-full bg-wine px-9 py-5 font-bold text-white hover:brightness-110 transition text-lg sm:text-xl"
+            className="btn-shine btn-glow-wine inline-flex items-center gap-3 rounded-full bg-wine px-10 py-5 font-bold text-white hover:brightness-110 transition text-xl sm:text-2xl"
           >
             Ver precios y reservar <span aria-hidden>📲</span>
           </a>
-          <p className="mt-3 text-xs sm:text-sm text-foreground/55">
+          <p className="mt-3 text-xs sm:text-sm text-foreground/55 font-medium">
             Respuesta inmediata por WhatsApp · sin filas ni formularios
           </p>
 
-          <div className="mt-8">
+          <div className="mt-7">
             <Countdown fechaISO={s.eventoFechaISO} />
           </div>
-          <p className="mt-5 text-xs sm:text-sm text-foreground/50 max-w-md">{s.eventoCupo}</p>
+          <p className="mt-4 text-xs sm:text-sm text-foreground/50 max-w-md">{s.eventoCupo}</p>
         </div>
       </section>
 
