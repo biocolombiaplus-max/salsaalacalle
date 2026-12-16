@@ -69,7 +69,7 @@ export default async function Home() {
       <Snowfall />
       {/* BANNER DE PATROCINADORES (reemplaza la barra de navegación superior) */}
       <header className="fixed top-0 inset-x-0 z-50 overflow-hidden border-b border-gold/20 backdrop-blur-sm">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0d0906] to-black" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--dark)] to-[#150c04]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" aria-hidden />
         {patrocinadoresTodos.length > 0 ? (
           <div className="relative flex items-center gap-4 h-12 sm:h-16 px-3 sm:px-6">
@@ -148,7 +148,7 @@ export default async function Home() {
               className={`object-cover ${s.heroOcultarTitulo ? "object-top" : ""}`}
             />
           ) : (
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(252,144,0,0.18),transparent_55%),linear-gradient(135deg,#1a0d12_0%,#2b0f16_45%,#0c0708_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(184,134,46,0.22),transparent_55%),linear-gradient(135deg,#3a2a16_0%,#2a1a0d_45%,#1a1006_100%)]" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-black/70" />
@@ -219,7 +219,7 @@ export default async function Home() {
 
       {/* PATROCINADORES OFICIALES (destacados, fijos, no rotan) */}
       {patrocinadoresDestacados.length > 0 && (
-        <section className="relative py-16 sm:py-24 px-5 sm:px-8 border-b border-white/10 overflow-hidden">
+        <section className="relative py-16 sm:py-24 px-5 sm:px-8 border-b border-white/10 overflow-hidden bg-[var(--dark)] text-white">
           {s.patrocinadoresFondoUrl ? (
             <div className="absolute inset-0">
               <Image src={s.patrocinadoresFondoUrl} alt="" fill quality={90} sizes="100vw" className="object-cover" />
@@ -330,7 +330,7 @@ export default async function Home() {
             <div>
               <p className="uppercase tracking-[0.3em] text-gold text-xs sm:text-sm mb-4">Sobre el evento</p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold mb-6">Vive la salsa como nunca antes</h2>
-              <p className="text-white/70 text-base sm:text-lg leading-relaxed">{s.eventoDescripcion}</p>
+              <p className="text-foreground/75 text-base sm:text-lg leading-relaxed">{s.eventoDescripcion}</p>
             </div>
           </div>
         ) : (
@@ -339,7 +339,7 @@ export default async function Home() {
             <h2 className="font-display text-3xl sm:text-5xl font-bold mb-6">
               Vive la salsa como nunca antes
             </h2>
-            <p className="text-white/70 text-base sm:text-lg leading-relaxed">{s.eventoDescripcion}</p>
+            <p className="text-foreground/75 text-base sm:text-lg leading-relaxed">{s.eventoDescripcion}</p>
           </div>
         )}
 
@@ -349,16 +349,16 @@ export default async function Home() {
             { title: "Hora", value: s.eventoHoraTexto, icon: "🕓" },
             { title: "Lugar", value: `${s.eventoLugar} · ${s.eventoDireccion}`, icon: "📍" },
           ].map((it) => (
-            <div key={it.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center flex flex-col">
+            <div key={it.title} className="rounded-2xl border border-black/10 bg-black/[0.03] p-8 text-center flex flex-col">
               <div className="text-3xl mb-4">{it.icon}</div>
               <p className="uppercase tracking-widest text-xs text-gold mb-2">{it.title}</p>
-              <p className="text-white/90 font-medium">{it.value}</p>
+              <p className="text-foreground/90 font-medium">{it.value}</p>
               {it.title === "Lugar" && s.googleMapsUrl && (
                 <a
                   href={s.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-1.5 mx-auto rounded-full border border-gold/40 text-gold text-xs font-semibold px-4 py-2 hover:bg-gold hover:text-[#1a1408] transition"
+                  className="mt-4 inline-flex items-center justify-center gap-1.5 mx-auto rounded-full border border-gold/40 text-gold text-xs font-semibold px-4 py-2 hover:bg-gold hover:text-[var(--ink)] transition"
                 >
                   Cómo llegar →
                 </a>
@@ -389,7 +389,7 @@ export default async function Home() {
               <h2 className="font-display text-3xl sm:text-5xl font-bold mb-6">
                 {s.causaSocialTitulo} <span aria-hidden>🎁</span>
               </h2>
-              <p className="text-white/70 leading-relaxed mb-10">{s.causaSocialDescripcion}</p>
+              <p className="text-foreground/75 leading-relaxed mb-10">{s.causaSocialDescripcion}</p>
 
               <div className="grid grid-cols-3 gap-y-6 gap-x-3 max-w-md">
                 {[
@@ -412,28 +412,28 @@ export default async function Home() {
                       >
                         <span aria-hidden>{toy.icon}</span>
                       </div>
-                      <span className="text-[10px] sm:text-xs text-white/60 text-center leading-tight">{toy.label}</span>
+                      <span className="text-[10px] sm:text-xs text-foreground/65 text-center leading-tight">{toy.label}</span>
                     </div>
                   );
                 })}
               </div>
             </div>
 
-            <div className="rounded-3xl border border-green/20 bg-gradient-to-b from-green/[0.09] to-white/[0.02] p-8 sm:p-10 text-center shadow-[0_30px_70px_-25px_rgba(0,0,0,0.8)]">
+            <div className="rounded-3xl border border-green/20 bg-gradient-to-b from-green/[0.1] to-black/[0.015] p-8 sm:p-10 text-center shadow-[0_30px_70px_-25px_rgba(0,0,0,0.25)]">
               <div className="text-5xl mb-4" aria-hidden>🎄</div>
               <p className="font-display text-2xl font-bold mb-2">Tu boleta, con corazón</p>
-              <p className="text-white/60 text-sm mb-7">
+              <p className="text-foreground/65 text-sm mb-7">
                 No tiene que ser costoso: cualquier juguete nuevo o en buen estado cuenta.
               </p>
-              <ul className="space-y-3 text-white/80 text-sm text-left">
+              <ul className="space-y-3 text-foreground/80 text-sm text-left">
                 <li className="flex gap-3"><span className="text-green">✓</span> Lo recibimos el día del evento, en la entrada.</li>
                 <li className="flex gap-3"><span className="text-green">✓</span> Se entrega antes de Navidad a niños de Cúcuta.</li>
                 <li className="flex gap-3"><span className="text-green">✓</span> No reemplaza tu boleta — es un gesto extra desde el corazón.</li>
               </ul>
               <a href="#registro"
-                className="btn-shine btn-glow-green mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-4 font-semibold text-[#122003] hover:brightness-110 transition text-sm sm:text-base"
+                className="btn-shine btn-glow-green mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-4 font-semibold text-[var(--ink)] hover:brightness-110 transition text-sm sm:text-base"
               >
-                Apoyaré esta iniciativa y quiero mi boleta <span className="gratis-badge text-wine text-base sm:text-lg">GRATIS</span>
+                Apoyaré esta iniciativa y quiero mi boleta <span className="gratis-badge text-gold text-base sm:text-lg">GRATIS</span>
               </a>
             </div>
           </div>
@@ -458,7 +458,7 @@ export default async function Home() {
               {[...s.galeriaImagenes, ...s.galeriaImagenes].map((src, i) => (
                 <div
                   key={i}
-                  className="relative shrink-0 w-[170px] sm:w-[210px] md:w-[230px] aspect-[9/16] rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)]"
+                  className="relative shrink-0 w-[170px] sm:w-[210px] md:w-[230px] aspect-[9/16] rounded-2xl overflow-hidden ring-1 ring-black/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)]"
                 >
                   {isVideoUrl(src) ? (
                     <video
@@ -496,7 +496,7 @@ export default async function Home() {
       <CancionesSection eventoEdicion={s.eventoEdicion} />
 
       {/* SEGURIDAD / CONFIANZA */}
-      <section id="seguridad" className="relative py-14 sm:py-20 px-5 sm:px-8 border-y border-white/10 overflow-hidden">
+      <section id="seguridad" className="relative py-14 sm:py-20 px-5 sm:px-8 border-y border-white/10 overflow-hidden bg-[var(--dark)] text-white">
         {s.seguridadImagenUrl ? (
           <div className="absolute inset-0">
             <Image src={s.seguridadImagenUrl} alt="" fill quality={90} sizes="100vw" className="object-cover" />
@@ -507,7 +507,7 @@ export default async function Home() {
         )}
         <div className="relative max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="uppercase tracking-[0.3em] text-wine text-xs sm:text-sm mb-4">Registro y seguridad</p>
+            <p className="uppercase tracking-[0.3em] text-wine-bright text-xs sm:text-sm mb-4">Registro y seguridad</p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold mb-6">
               Un ingreso ágil, seguro y sin filas
             </h2>
@@ -528,7 +528,7 @@ export default async function Home() {
             <p className="font-display text-2xl font-bold mb-2">Boleta 100% gratuita</p>
             <p className="text-white/60 text-sm mb-8">Regístrate en menos de un minuto y recibe tu invitación al instante.</p>
             <a href="#registro"
-              className="btn-shine btn-glow-gold inline-flex items-center justify-center gap-2 rounded-full bg-gold text-[#1a1408] font-semibold px-8 py-4 hover:brightness-110 transition w-full sm:w-auto"
+              className="btn-shine btn-glow-gold inline-flex items-center justify-center gap-2 rounded-full bg-gold text-[var(--ink)] font-semibold px-8 py-4 hover:brightness-110 transition w-full sm:w-auto"
             >
               Quiero mi boleta <span className="gratis-badge text-wine text-lg sm:text-xl">GRATIS</span>
             </a>
@@ -545,7 +545,7 @@ export default async function Home() {
 
       {/* PATROCINADORES */}
       {patrocinadoresTodos.length > 0 && (
-        <section className="relative py-14 sm:py-20 px-5 sm:px-8 border-b border-white/10 overflow-hidden">
+        <section className="relative py-14 sm:py-20 px-5 sm:px-8 border-b border-white/10 overflow-hidden bg-[var(--dark)] text-white">
           <p className="text-center uppercase tracking-[0.3em] text-gold text-xs sm:text-sm mb-10">
             Con el respaldo de
           </p>
@@ -597,7 +597,7 @@ export default async function Home() {
           </div>
           <div className="relative flex justify-center mt-12">
             <a href="#registro"
-              className="btn-shine inline-flex items-center gap-2 rounded-full border border-gold/40 text-gold font-semibold text-sm px-7 py-3.5 hover:bg-gold hover:text-[#1a1408] transition"
+              className="btn-shine inline-flex items-center gap-2 rounded-full border border-gold/40 text-gold font-semibold text-sm px-7 py-3.5 hover:bg-gold hover:text-[var(--ink)] transition"
             >
               Reservar mi boleta <span className="gratis-badge text-base sm:text-lg">GRATIS</span>
             </a>
@@ -606,14 +606,14 @@ export default async function Home() {
       )}
 
       {/* CTA FINAL */}
-      <section className="relative py-16 sm:py-24 px-5 sm:px-8 text-center overflow-hidden">
+      <section className="relative py-16 sm:py-24 px-5 sm:px-8 text-center overflow-hidden bg-[var(--dark)] text-white">
         {s.ctaImagenUrl && (
           <div className="absolute inset-0">
             <Image src={s.ctaImagenUrl} alt="" fill quality={90} sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black/95" />
           </div>
         )}
-        <p className="relative uppercase tracking-[0.3em] text-wine text-xs sm:text-sm mb-4">{s.eventoCupo}</p>
+        <p className="relative uppercase tracking-[0.3em] text-wine-bright text-xs sm:text-sm mb-4">{s.eventoCupo}</p>
         <h2 className="relative font-display text-3xl sm:text-6xl font-bold mb-8 max-w-3xl mx-auto">
           No te quedes por fuera de {s.eventoEdicion}
         </h2>
@@ -625,7 +625,7 @@ export default async function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-white/10 px-5 sm:px-8 py-14">
+      <footer className="border-t border-white/10 px-5 sm:px-8 py-14 bg-[var(--dark)] text-white">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-10">
           <div>
             <span className="font-display text-xl">{s.eventoNombre}</span>

@@ -28,7 +28,7 @@ function Portada({ index }: { index: number }) {
   const p = PORTADAS[index % PORTADAS.length];
   return (
     <div
-      className={`h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-lg bg-gradient-to-br ${p.gradient} flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(0,0,0,0.6)] ring-1 ring-white/10`}
+      className={`h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-lg bg-gradient-to-br ${p.gradient} flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(0,0,0,0.3)] ring-1 ring-black/10`}
     >
       <span className="text-xl sm:text-2xl drop-shadow" aria-hidden>{p.icon}</span>
     </div>
@@ -133,23 +133,23 @@ export default function CancionesSection({
   }
 
   return (
-    <section id="canciones" className="relative py-14 sm:py-20 px-5 sm:px-8 border-b border-white/10 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-wine/[0.06] via-transparent to-transparent" aria-hidden />
+    <section id="canciones" className="relative py-14 sm:py-20 px-5 sm:px-8 border-b border-black/10 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-wine/[0.05] via-transparent to-transparent" aria-hidden />
       <div className="relative max-w-3xl mx-auto text-center mb-10">
         <p className="uppercase tracking-[0.3em] text-green text-xs sm:text-sm mb-4">Pide tu canción</p>
-        <h2 className="font-display text-3xl sm:text-5xl font-bold mb-4">¿Qué quieres bailar esa noche?</h2>
-        <p className="text-white/70 text-base sm:text-lg leading-relaxed">
+        <h2 className="font-display text-3xl sm:text-5xl font-bold mb-4">¿Qué quieres bailar esa tarde?</h2>
+        <p className="text-foreground/75 text-base sm:text-lg leading-relaxed">
           Cuéntanos qué canción no puede faltar en {eventoEdicion}. Las más pedidas suenan en la pista.
         </p>
       </div>
 
       <div className="relative max-w-3xl mx-auto grid md:grid-cols-2 gap-8">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+        <div className="rounded-2xl border border-black/10 bg-black/[0.03] p-6 sm:p-8">
           {status === "sent" ? (
             <div className="text-center py-4">
               <p className="text-2xl mb-3">🎶</p>
               <p className="font-display text-xl font-bold mb-2">¡Listo, ya quedó tu pedido!</p>
-              <p className="text-white/60 text-sm mb-6">
+              <p className="text-foreground/65 text-sm mb-6">
                 Cuéntale a tus amigos qué canción pediste e invítalos al evento.
               </p>
               <button
@@ -163,35 +163,35 @@ export default function CancionesSection({
                   Copiamos el mensaje · pégalo en tu historia o chat de Instagram.
                 </p>
               )}
-              <button onClick={resetForm} className="block mx-auto text-xs text-white/50 hover:text-white underline underline-offset-4">
+              <button onClick={resetForm} className="block mx-auto text-xs text-foreground/55 hover:text-foreground underline underline-offset-4">
                 Pedir otra canción
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>
-                <label className="block text-xs uppercase tracking-widest text-white/50 mb-1.5">Canción</label>
+                <label className="block text-xs uppercase tracking-widest text-foreground/55 mb-1.5">Canción</label>
                 <input
                   value={cancion}
                   onChange={(e) => setCancion(e.target.value)}
                   maxLength={100}
                   required
                   placeholder="Ej: La Rebelión"
-                  className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm outline-none focus:border-gold transition"
+                  className="w-full rounded-xl bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold transition"
                 />
               </div>
               <div>
-                <label className="block text-xs uppercase tracking-widest text-white/50 mb-1.5">Artista (opcional)</label>
+                <label className="block text-xs uppercase tracking-widest text-foreground/55 mb-1.5">Artista (opcional)</label>
                 <input
                   value={artista}
                   onChange={(e) => setArtista(e.target.value)}
                   maxLength={80}
                   placeholder="Ej: Joe Arroyo"
-                  className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm outline-none focus:border-gold transition"
+                  className="w-full rounded-xl bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold transition"
                 />
               </div>
               <div>
-                <label className="block text-xs uppercase tracking-widest text-white/50 mb-1.5">
+                <label className="block text-xs uppercase tracking-widest text-foreground/55 mb-1.5">
                   Tu nombre o @ de Instagram (opcional)
                 </label>
                 <input
@@ -199,7 +199,7 @@ export default function CancionesSection({
                   onChange={(e) => setNombre(e.target.value)}
                   maxLength={60}
                   placeholder="Ej: @juanito"
-                  className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm outline-none focus:border-gold transition"
+                  className="w-full rounded-xl bg-black/[0.04] border border-black/15 px-4 py-2.5 text-sm text-foreground outline-none focus:border-gold transition"
                 />
               </div>
               {/* Honeypot: invisible para personas, visible para bots de formularios. */}
@@ -224,15 +224,15 @@ export default function CancionesSection({
           )}
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
-          <p className="text-xs uppercase tracking-widest text-white/50 mb-4">Vota tu clásico favorito</p>
+        <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-6 sm:p-8">
+          <p className="text-xs uppercase tracking-widest text-foreground/55 mb-4">Vota tu clásico favorito</p>
           <div className="space-y-2.5">
             {clasicos.map((c, i) => {
               const maxVotos = Math.max(1, ...clasicos.map((x) => x.votos));
               const pct = Math.round((c.votos / maxVotos) * 100);
               const isVoted = votedId === c.id;
               return (
-                <div key={c.id} className="relative rounded-xl border border-white/10 overflow-hidden">
+                <div key={c.id} className="relative rounded-xl border border-black/10 overflow-hidden">
                   <div
                     className="absolute inset-y-0 left-0 bg-green/15 transition-all duration-500"
                     style={{ width: `${pct}%` }}
@@ -242,9 +242,9 @@ export default function CancionesSection({
                     <Portada index={i} />
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm truncate">{c.cancion}</p>
-                      <p className="text-white/50 text-xs truncate">{c.artista}</p>
+                      <p className="text-foreground/55 text-xs truncate">{c.artista}</p>
                     </div>
-                    <span className="text-[11px] text-white/40 shrink-0 hidden sm:inline">
+                    <span className="text-[11px] text-foreground/45 shrink-0 hidden sm:inline">
                       {c.votos} {c.votos === 1 ? "voto" : "votos"}
                     </span>
                     <button
@@ -253,8 +253,8 @@ export default function CancionesSection({
                       aria-label={`Votar por ${c.cancion}`}
                       className={`shrink-0 h-9 w-9 rounded-full flex items-center justify-center transition ${
                         isVoted
-                          ? "bg-green text-[#122003]"
-                          : "bg-white/10 hover:bg-green/30 text-white disabled:opacity-30 disabled:hover:bg-white/10"
+                          ? "bg-green text-[var(--ink)]"
+                          : "bg-black/[0.06] hover:bg-green/30 text-foreground disabled:opacity-30 disabled:hover:bg-black/[0.06]"
                       }`}
                     >
                       {isVoted ? "✓" : "🤍"}
@@ -267,7 +267,7 @@ export default function CancionesSection({
           {votedId ? (
             <p className="text-xs text-green mt-4 text-center">¡Gracias por votar! 🎉</p>
           ) : (
-            <p className="text-xs text-white/40 mt-4 text-center">Un voto por persona.</p>
+            <p className="text-xs text-foreground/45 mt-4 text-center">Un voto por persona.</p>
           )}
         </div>
       </div>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Baloo_2, Inter, Dancing_Script } from "next/font/google";
+import { Playfair_Display, Inter, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
 import { isVideoUrl } from "@/lib/media";
 
-const baloo = Baloo_2({
+const playfair = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -75,7 +75,7 @@ export default async function RootLayout({
       <head>
         <style>{`:root{--wine:${settings.colorPrimario};--gold:${settings.colorSecundario};--green:${settings.colorTerciario};}`}</style>
       </head>
-      <body className={`${baloo.variable} ${inter.variable} ${dancingScript.variable} antialiased`}>
+      <body className={`${playfair.variable} ${inter.variable} ${dancingScript.variable} antialiased`}>
         {children}
       </body>
     </html>
