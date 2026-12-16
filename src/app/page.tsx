@@ -170,16 +170,16 @@ export default async function Home() {
             )}
             {s.logoUrl && (
               <div className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 z-10">
-                <div className="relative h-32 w-32 sm:h-40 sm:w-40 rounded-full bg-[var(--dark)] shadow-[0_18px_40px_-10px_rgba(42,29,18,0.45)] ring-4 ring-background">
-                  <Image src={s.logoUrl} alt={s.eventoNombre} fill sizes="160px" className="object-contain p-5" />
+                <div className="relative h-24 w-24 sm:h-32 sm:w-32 rounded-full bg-[var(--dark)] shadow-[0_18px_40px_-10px_rgba(42,29,18,0.45)] ring-4 ring-background">
+                  <Image src={s.logoUrl} alt={s.eventoNombre} fill sizes="128px" className="object-contain p-4" />
                 </div>
               </div>
             )}
           </div>
         )}
 
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-16 sm:pt-20 pb-8 sm:pb-14">
-          <div className="inline-flex flex-wrap justify-center items-center gap-x-2.5 gap-y-1 rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-2.5 mb-6 text-foreground/85 text-[13px] sm:text-base font-semibold max-w-full">
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center px-5 sm:px-8 pt-14 sm:pt-18 pb-6 sm:pb-12">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-2.5 gap-y-1 rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-2 mb-5 text-foreground/85 text-[13px] sm:text-base font-semibold max-w-full">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">📅 {s.eventoFechaTexto}</span>
             <span className="text-foreground/25" aria-hidden>·</span>
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">🕓 {s.eventoHoraTexto}</span>
@@ -201,18 +201,18 @@ export default async function Home() {
           <a href={whatsappCtaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine btn-glow-cta inline-flex items-center gap-3 rounded-full bg-cta px-10 py-5 font-bold text-white hover:brightness-110 transition text-xl sm:text-2xl"
+            className="btn-shine btn-glow-cta inline-flex items-center gap-3 rounded-full bg-cta px-9 py-4 font-bold text-white hover:brightness-110 transition text-lg sm:text-xl"
           >
             Ver precios y reservar <span aria-hidden>📲</span>
           </a>
-          <p className="mt-3 text-xs sm:text-sm text-foreground/55 font-medium">
+          <p className="mt-2.5 text-xs sm:text-sm text-foreground/55 font-medium">
             Respuesta inmediata por WhatsApp · sin filas ni formularios
           </p>
 
-          <div className="mt-7">
+          <div className="mt-5">
             <Countdown fechaISO={s.eventoFechaISO} />
           </div>
-          <p className="mt-4 text-xs sm:text-sm text-foreground/50 max-w-md">{s.eventoCupo}</p>
+          <p className="mt-3 text-xs sm:text-sm text-foreground/50 max-w-md">{s.eventoCupo}</p>
         </div>
       </section>
 
